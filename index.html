@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centre d'étude politique de l'ouest — Revue &amp; Travaux universitaires</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0D223E;
+      --navy-deep: #081629;
+      --navy-soft: #1B365D;
+      --gold: #A98643;
+      --gold-dark: #86682E;
+      --gold-light: #DFD2B5;
+      --parchment: #F6F2E9;
+      --paper: #FDFBF7;
+      --white: #FFFFFF;
+      --ink: #192230;
+      --ink-muted: #4C5868;
+      --border: #D6CEBE;
+      --border-strong: #B8AD98;
+      --tricolor-blue: #002395;
+      --tricolor-red: #ED2939;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      background-color: var(--parchment);
+      color: var(--ink);
+      line-height: 1.72;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tricolor-rule {
+      display: flex;
+      height: 3px;
+      width: 100%;
+    }
+
+    .tricolor-rule span:nth-child(1) { flex: 1; background: var(--tricolor-blue); }
+    .tricolor-rule span:nth-child(2) { flex: 1; background: var(--white); }
+    .tricolor-rule span:nth-child(3) { flex: 1; background: var(--tricolor-red); }
+
+    .top-institutional-bar {
+      background-color: var(--navy-deep);
+      color: #E7E0D0;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--gold);
+    }
+
+    .top-institutional-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.45rem;
+      padding-bottom: 0.45rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    header.site-header {
+      background-color: var(--white);
+      border-bottom: 3px double var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.9rem;
+      padding-bottom: 0.9rem;
+      gap: 1.5rem;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    .header-logo-img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.52rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.03em;
+      color: var(--navy);
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    nav.main-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--navy);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.55rem 1.05rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--parchment);
+      border-color: var(--border);
+    }
+
+    .nav-btn.active {
+      background-color: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      background: var(--navy);
+      color: var(--white);
+      border: 1px solid var(--gold);
+      padding: 0.5rem 0.85rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .view-section {
+      display: none;
+      padding-bottom: 4rem;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .institutional-hero {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 0 2.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 2.75rem;
+      align-items: center;
+    }
+
+    .seal-showcase {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .seal-showcase img {
+      width: 215px;
+      height: 215px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hero-content .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--gold-dark);
+      font-weight: 600;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 0.2rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-content h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.45rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+
+    .hero-lead {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1.24rem;
+      color: var(--ink);
+      margin-bottom: 1.15rem;
+      line-height: 1.62;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-meta-strip strong {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .section-block {
+      margin-bottom: 3rem;
+    }
+
+    .section-heading {
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .section-heading h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.72rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .section-heading .roman-num {
+      color: var(--gold-dark);
+      margin-right: 0.45rem;
+    }
+
+    .section-heading .section-note {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+    }
+
+    .editorial-box {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      padding: 1.85rem;
+    }
+
+    .three-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .pillar-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      padding: 1.5rem;
+    }
+
+    .pillar-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .pillar-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.65rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .featured-excerpt-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-strong);
+      padding: 2rem;
+    }
+
+    .excerpt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    .badge-theme {
+      display: inline-block;
+      background-color: var(--parchment);
+      border: 1px solid var(--gold);
+      color: var(--navy);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.65rem;
+    }
+
+    .cote-ref {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-family: monospace;
+    }
+
+    .excerpt-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+
+    .excerpt-byline {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .excerpt-byline strong {
+      color: var(--navy);
+    }
+
+    .excerpt-body {
+      background-color: var(--paper);
+      border: 1px solid var(--border);
+      padding: 1.35rem 1.5rem;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1.12rem;
+      color: var(--ink);
+      margin-bottom: 1.35rem;
+    }
+
+    .excerpt-body p + p {
+      margin-top: 0.9rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--navy);
+      color: var(--white);
+      border: 1px solid var(--navy);
+      padding: 0.65rem 1.35rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--navy-soft);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background-color: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--navy);
+      padding: 0.6rem 1.25rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--parchment);
+    }
+
+    .top-articles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .top-article-row {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      display: grid;
+      grid-template-columns: 54px 1fr auto;
+      gap: 1.25rem;
+      align-items: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .top-article-row:hover {
+      border-color: var(--navy);
+      background-color: var(--paper);
+    }
+
+    .rank-box {
+      width: 50px;
+      height: 50px;
+      background-color: var(--navy);
+      color: var(--white);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .top-article-info h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+      line-height: 1.25;
+    }
+
+    .top-article-meta {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .views-badge {
+      text-align: right;
+      font-size: 0.85rem;
+      color: var(--navy);
+      background-color: var(--parchment);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.8rem;
+      white-space: nowrap;
+    }
+
+    .views-badge strong {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--gold-dark);
+      line-height: 1.1;
+    }
+
+    .presidency-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .member-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      padding: 1.65rem 1.35rem;
+      text-align: center;
+    }
+
+    .member-portrait {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 1rem;
+      border: 2px solid var(--gold);
+      padding: 3px;
+      background-color: var(--white);
+    }
+
+    .member-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(15%) contrast(1.04);
+    }
+
+    .member-role {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .member-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .member-degree {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .member-bio {
+      font-size: 0.88rem;
+      color: var(--ink);
+      line-height: 1.55;
+      border-top: 1px solid var(--border);
+      padding-top: 0.65rem;
+    }
+
+    .page-banner {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 2.25rem 0;
+      margin-bottom: 2rem;
+    }
+
+    .page-banner h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.45rem;
+    }
+
+    .page-banner p {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--ink-muted);
+    }
+
+    .search-panel {
+      background-color: var(--white);
+      border: 1px solid var(--border-strong);
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .search-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr auto;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 0.62rem 0.8rem;
+      border: 1px solid var(--border-strong);
+      background-color: var(--paper);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      background-color: var(--white);
+    }
+
+    .results-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .results-toolbar strong {
+      color: var(--navy);
+    }
+
+    .articles-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .article-result-item {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      padding: 1.5rem 1.75rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .article-result-item:hover {
+      border-color: var(--navy);
+    }
+
+    .result-top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .result-title-link {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.52rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      line-height: 1.25;
+      margin-bottom: 0.45rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 0;
+    }
+
+    .result-title-link:hover {
+      text-decoration: underline;
+      color: var(--navy-soft);
+    }
+
+    .result-snippet {
+      font-size: 0.96rem;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+      line-height: 1.62;
+    }
+
+    .result-footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--parchment);
+    }
+
+    .result-footer-meta span strong {
+      color: var(--navy);
+    }
+
+    .article-reader-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 2rem;
+      align-items: start;
+      margin-top: 2rem;
+    }
+
+    .article-paper {
+      background-color: var(--white);
+      border: 1px solid var(--border-strong);
+      padding: 2.5rem;
+    }
+
+    .article-paper-header {
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 1.35rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .article-paper-header h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin: 0.75rem 0 0.85rem;
+    }
+
+    .article-paper-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .thesis-box {
+      background-color: var(--parchment);
+      border: 1px solid var(--gold);
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .thesis-box-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .thesis-box p {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1.12rem;
+      font-style: italic;
+      color: var(--navy);
+      line-height: 1.55;
+    }
+
+    .article-full-text {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.04rem;
+      line-height: 1.82;
+      color: var(--ink);
+    }
+
+    .article-full-text h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 1.75rem 0 0.65rem;
+    }
+
+    .article-full-text p {
+      margin-bottom: 1.15rem;
+      text-align: justify;
+    }
+
+    .author-sidebar-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--navy);
+      padding: 1.65rem;
+      position: sticky;
+      top: 105px;
+    }
+
+    .author-sidebar-portrait {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 1rem;
+      border: 2px solid var(--gold);
+      padding: 6px;
+      background-color: var(--white);
+    }
+
+    .author-sidebar-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .author-sidebar-card h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 0.35rem;
+      line-height: 1.25;
+    }
+
+    .author-sidebar-role {
+      text-align: center;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--gold-dark);
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .author-sidebar-detail {
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .author-sidebar-detail strong {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+
+    .join-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .prerequisites-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+
+    .prerequisites-list li {
+      background-color: var(--paper);
+      border: 1px solid var(--border);
+      padding: 1rem 1.15rem;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 0.85rem;
+      align-items: start;
+    }
+
+    .req-num {
+      width: 30px;
+      height: 30px;
+      background-color: var(--navy);
+      color: var(--white);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--gold);
+    }
+
+    .req-text strong {
+      display: block;
+      color: var(--navy);
+      font-size: 1rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .req-text span {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .rationale-box {
+      background-color: var(--navy);
+      color: var(--white);
+      border: 1px solid var(--gold);
+      padding: 1.65rem;
+    }
+
+    .rationale-box h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 0.65rem;
+    }
+
+    .rationale-box p {
+      font-size: 0.95rem;
+      line-height: 1.68;
+      color: #EFECE4;
+    }
+
+    .rationale-box p + p {
+      margin-top: 0.8rem;
+    }
+
+    .application-form-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--navy);
+      padding: 1.85rem;
+    }
+
+    .application-form-card h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+      margin-top: 1.25rem;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      color: var(--ink);
+      background-color: var(--paper);
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+    }
+
+    .checkbox-row input {
+      margin-top: 0.25rem;
+      width: auto;
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      background-color: var(--parchment);
+      border: 1px solid var(--navy);
+      color: var(--navy);
+      font-size: 0.94rem;
+    }
+
+    .form-feedback.visible {
+      display: block;
+    }
+
+    footer.site-footer {
+      background-color: var(--navy-deep);
+      color: #DDD6C5;
+      border-top: 3px solid var(--gold);
+      padding: 2.75rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(223, 210, 181, 0.2);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-brand img {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      background-color: var(--white);
+      padding: 3px;
+      border: 1px solid var(--gold);
+    }
+
+    .footer-brand h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.28rem;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-col h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-col p,
+    .footer-col li {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #CFC7B4;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .footer-links button {
+      background: none;
+      border: none;
+      color: #CFC7B4;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+    }
+
+    .footer-links button:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: #A89F8C;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .seal-showcase {
+        margin: 0 auto;
+      }
+
+      .hero-meta-strip {
+        justify-content: center;
+      }
+
+      .three-pillars-grid,
+      .presidency-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .search-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .article-reader-layout,
+      .join-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .author-sidebar-card {
+        position: static;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .header-inner {
+        flex-wrap: wrap;
+      }
+
+      .brand-name {
+        font-size: 1.22rem;
+      }
+
+      .header-logo-img {
+        width: 54px;
+        height: 54px;
+      }
+
+      .mobile-menu-toggle {
+        display: inline-block;
+      }
+
+      nav.main-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border);
+      }
+
+      nav.main-nav.open {
+        display: flex;
+      }
+
+      .nav-btn {
+        text-align: left;
+        padding: 0.65rem 0.85rem;
+      }
+
+      .three-pillars-grid,
+      .presidency-grid,
+      .search-grid,
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .top-article-row {
+        grid-template-columns: 44px 1fr;
+      }
+
+      .views-badge {
+        grid-column: 1 / -1;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .article-paper {
+        padding: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="tricolor-rule" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="top-institutional-bar">
+    <div class="container">
+      <span>Association régie par la loi du 1er juillet 1901</span>
+      <span>Revue académique étudiante de science politique et sciences sociales</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#accueil" class="brand-link" onclick="navigateTo('accueil'); return false;">
+        <img src="images/logo-cepo.png" alt="Logo du Centre d'étude politique de l'ouest" class="header-logo-img">
+        <div class="brand-titles">
+          <span class="brand-kicker">Association loi 1901 · Grand Ouest</span>
+          <span class="brand-name">Centre d'étude politique de l'ouest</span>
+          <span class="brand-sub">Relations internationales, philosophie politique et sciences sociales</span>
+        </div>
+      </a>
+
+      <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-expanded="false" onclick="toggleMobileMenu()">
+        Menu
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navigation principale">
+        <button class="nav-btn active" data-view="accueil" onclick="navigateTo('accueil')">Accueil</button>
+        <button class="nav-btn" data-view="articles" onclick="navigateTo('articles')">Articles</button>
+        <button class="nav-btn" data-view="rejoindre" onclick="navigateTo('rejoindre')">Comment nous rejoindre</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         RUBRIQUE 1 : ACCUEIL
+         ========================================================= -->
+    <section id="view-accueil" class="view-section active">
+      <div class="institutional-hero">
+        <div class="container hero-grid">
+          <div class="seal-showcase">
+            <img src="images/logo-cepo.png" alt="Emblème du Centre d'étude politique de l'ouest">
+          </div>
+
+          <div class="hero-content">
+            <span class="eyebrow">Publication universitaire &amp; recherche étudiante</span>
+            <h1>Valoriser la rigueur de la recherche politique dans le Grand Ouest</h1>
+            <p class="hero-lead">
+              Le Centre d'étude politique de l'ouest est une association régie par la loi du 1er juillet 1901 dédiée au recensement, à la relecture par les pairs et à la diffusion d'articles de recherche rédigés par des étudiants de Master en relations internationales, science politique, philosophie politique et sciences sociales.
+            </p>
+            <div style="display: flex; gap: 0.85rem; flex-wrap: wrap; margin-bottom: 1.35rem;">
+              <button class="btn-primary" onclick="navigateTo('articles')">Consulter le catalogue des articles</button>
+              <button class="btn-secondary" onclick="navigateTo('rejoindre')">Soumettre une candidature</button>
+            </div>
+            <div class="hero-meta-strip">
+              <span><strong>Statut :</strong> Association loi 1901</span>
+              <span><strong>Disciplines :</strong> RI, Science politique, Philosophie, Sciences sociales</span>
+              <span><strong>Comité :</strong> Relecture académique exigeante</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="section-block">
+          <div class="section-heading">
+            <h2><span class="roman-num">I.</span>Vocation de l'association et pertinence des articles</h2>
+            <span class="section-note">Un espace éditorial au service des travaux de Master</span>
+          </div>
+
+          <div class="three-pillars-grid">
+            <article class="pillar-card">
+              <div class="pillar-label">Mission scientifique</div>
+              <h3>Sortir les travaux de l'ombre</h3>
+              <p>
+                Chaque année, des centaines d'essais, de notes de recherche et de chapitres de mémoire de haute tenue restent confinés aux archives universitaires. Le CEPO offre une tribune pérenne et structurée aux jeunes chercheurs de l'Ouest.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-label">Exigence méthodologique</div>
+              <h3>Des analyses fondées sur les sources</h3>
+              <p>
+                Chaque publication repose sur une problématique explicite, une bibliographie vérifiée et une argumentation construite. Les textes privilégient le temps long de l'analyse sur le commentaire éphémère de l'actualité.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-label">Dialogue interdisciplinaire</div>
+              <h3>Croiser les regards savants</h3>
+              <p>
+                En réunissant relations internationales, théorie politique, histoire des idées et sociologie électorale, la revue favorise la confrontation des méthodes et des cadres conceptuels entre facultés et instituts d'études politiques.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-heading">
+            <h2><span class="roman-num">II.</span>Aperçu d'une publication : extrait choisi</h2>
+            <span class="section-note">Illustration du format éditorial de la revue</span>
+          </div>
+
+          <article class="featured-excerpt-card" id="featuredExcerptContainer">
+            <p style="color: var(--ink-muted);">Chargement de la publication...</p>
+          </article>
+        </div>
+
+        <div class="section-block">
+          <div class="section-heading">
+            <h2><span class="roman-num">III.</span>Articles les plus consultés</h2>
+            <span class="section-note">Classement actualisé automatiquement selon les lectures enregistrées</span>
+          </div>
+
+          <div class="top-articles-list" id="topArticlesList">
+            <p style="color: var(--ink-muted);">Chargement du classement...</p>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-heading">
+            <h2><span class="roman-num">IV.</span>Présidence de l'association</h2>
+            <span class="section-note">Bureau exécutif du Centre d'étude politique de l'ouest</span>
+          </div>
+
+          <div class="presidency-grid">
+            <article class="member-card">
+              <div class="member-portrait">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Portrait d'Arthur de Kerangal">
+              </div>
+              <div class="member-role">Président</div>
+              <h3>Arthur de Kerangal</h3>
+              <div class="member-degree">Master 2 Relations Internationales et Sécurité</div>
+              <p class="member-bio">
+                Spécialisé dans l'étude des doctrines stratégiques européennes, la souveraineté maritime en Atlantique Nord et l'histoire diplomatique contemporaine.
+              </p>
+            </article>
+
+            <article class="member-card">
+              <div class="member-portrait">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Portrait de Claire Montfort">
+              </div>
+              <div class="member-role">Vice-Présidente · Direction éditoriale</div>
+              <h3>Claire Montfort</h3>
+              <div class="member-degree">Master 2 Philosophie Politique et Éthique</div>
+              <p class="member-bio">
+                Travaille sur les théories de la légitimité démocratique, la philosophie du droit constitutionnel et la réception contemporaine du républicanisme.
+              </p>
+            </article>
+
+            <article class="member-card">
+              <div class="member-portrait">
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" alt="Portrait de Maxime Le Goff">
+              </div>
+              <div class="member-role">Secrétaire général &amp; Trésorier</div>
+              <h3>Maxime Le Goff</h3>
+              <div class="member-degree">Master 2 Sociologie Politique et Action Publique</div>
+              <p class="member-bio">
+                Consacre ses recherches aux mutations de l'action publique territoriale, à la sociologie des élites administratives et aux comportements électoraux dans l'Ouest.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         RUBRIQUE 2 : ARTICLES
+         ========================================================= -->
+    <section id="view-articles" class="view-section">
+      <div class="page-banner">
+        <div class="container">
+          <h1>Catalogue des articles et travaux</h1>
+          <p>Recherchez parmi les publications recensées par grand thème, par nom d'auteur ou par mot-clé.</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="search-panel">
+          <div class="search-grid">
+            <div class="form-field">
+              <label for="searchKeyword">Mot-clé (titre, thèse, concept)</label>
+              <input type="text" id="searchKeyword" placeholder="Ex. souverain, dette, BCE, entreprises..." oninput="filterArticles()">
+            </div>
+
+            <div class="form-field">
+              <label for="searchTheme">Grand thème disciplinaire</label>
+              <select id="searchTheme" onchange="filterArticles()">
+                <option value="">Tous les thèmes</option>
+                <option value="Relations internationales">Relations internationales</option>
+                <option value="Philosophie politique">Philosophie politique</option>
+                <option value="Science politique">Science politique</option>
+                <option value="Sciences sociales">Sciences sociales</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="searchAuthor">Nom de l'auteur</label>
+              <input type="text" id="searchAuthor" placeholder="Ex. ICES, Promotion..." oninput="filterArticles()">
+            </div>
+
+            <div class="form-field">
+              <button type="button" class="btn-secondary" onclick="resetSearchFilters()">Réinitialiser</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-toolbar">
+          <div id="resultsCountText">Chargement du catalogue...</div>
+          <div>
+            <label for="sortOrder" style="margin-right: 0.4rem;">Trier par :</label>
+            <select id="sortOrder" onchange="filterArticles()" style="padding: 0.35rem 0.6rem; border: 1px solid var(--border-strong); background: var(--white); font-family: inherit;">
+              <option value="views">Nombre de consultations</option>
+              <option value="recent">Date de publication</option>
+              <option value="pages">Nombre de pages</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="articles-feed" id="articlesFeed"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VUE DÉTAIL D'UN ARTICLE COMPLET
+         ========================================================= -->
+    <section id="view-article-detail" class="view-section">
+      <div class="container">
+        <div style="padding-top: 1.75rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <button type="button" class="btn-secondary" onclick="navigateTo('articles')">Retour au catalogue des articles</button>
+          <a id="standaloneArticleLink" href="#" class="btn-secondary" style="display: none;">Ouvrir la page dédiée de l'article</a>
+        </div>
+
+        <div class="article-reader-layout" id="articleDetailContainer"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         RUBRIQUE 3 : COMMENT NOUS REJOINDRE
+         ========================================================= -->
+    <section id="view-rejoindre" class="view-section">
+      <div class="page-banner">
+        <div class="container">
+          <h1>Comment nous rejoindre</h1>
+          <p>Conditions d'admission au comité de rédaction et procédure de soumission des candidatures.</p>
+        </div>
+      </div>
+
+      <div class="container join-layout">
+        <div>
+          <div class="editorial-box" style="margin-bottom: 1.5rem;">
+            <h2 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.65rem; color: var(--navy); border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+              Prérequis obligatoires à toute candidature
+            </h2>
+
+            <ul class="prerequisites-list">
+              <li>
+                <span class="req-num">1</span>
+                <div class="req-text">
+                  <strong>Majorité civile</strong>
+                  <span>Être âgé de 18 ans minimum au jour du dépôt du dossier de candidature.</span>
+                </div>
+              </li>
+              <li>
+                <span class="req-num">2</span>
+                <div class="req-text">
+                  <strong>Diplôme universitaire de premier cycle</strong>
+                  <span>Être détenteur d'une Licence (science politique, droit, histoire, philosophie, sociologie ou discipline connexe).</span>
+                </div>
+              </li>
+              <li>
+                <span class="req-num">3</span>
+                <div class="req-text">
+                  <strong>Parrainage ou recommandation académique</strong>
+                  <span>Disposer d'une recommandation écrite d'un pair déjà membre de l'association ou d'un enseignant-chercheur reconnu.</span>
+                </div>
+              </li>
+              <li>
+                <span class="req-num">4</span>
+                <div class="req-text">
+                  <strong>Dossier biographique et motivation</strong>
+                  <span>Fournir un curriculum vitae détaillé ainsi qu'une lettre de motivation exposant vos axes de recherche.</span>
+                </div>
+              </li>
+              <li>
+                <span class="req-num">5</span>
+                <div class="req-text">
+                  <strong>Épreuve écrite originale</strong>
+                  <span>Soumettre un essai ou un écrit analytique d'au moins 2 000 mots, rédigé intégralement par le candidat sans recours à l'intelligence artificielle.</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="rationale-box">
+              <h3>Pourquoi autant de prérequis ?</h3>
+              <p>
+                La crédibilité d'une revue universitaire repose avant tout sur la rigueur intellectuelle et la probité scientifique de ses contributeurs. Exiger un socle disciplinaire validé par une Licence garantit que chaque auteur maîtrise les outils fondamentaux de la recherche documentaire, de la problématisation et de l'administration de la preuve.
+              </p>
+              <p>
+                La recommandation par un pair ou un chercheur reconnu inscrit nos travaux dans une véritable communauté savante fondée sur la confiance et la responsabilité. Enfin, l'épreuve d'un écrit personnel d'au moins 2 000 mots permet d'évaluer la capacité du candidat à soutenir une démonstration nuancée, structurée et originale dans la durée.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="application-form-card">
+          <h2>Formulaire de candidature et de contact</h2>
+          <p style="font-size: 0.92rem; color: var(--ink-muted);">
+            Transmettez votre dossier complet au bureau et au comité éditorial du Centre d'étude politique de l'ouest.
+          </p>
+
+          <form id="joinForm" class="form-stack" onsubmit="handleJoinSubmit(event)">
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="candFirstName">Prénom *</label>
+                <input type="text" id="candFirstName" required placeholder="Votre prénom">
+              </div>
+              <div class="form-field">
+                <label for="candLastName">Nom *</label>
+                <input type="text" id="candLastName" required placeholder="Votre nom">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="candEmail">Adresse électronique *</label>
+                <input type="email" id="candEmail" required placeholder="prenom.nom@etudiant.univ.fr">
+              </div>
+              <div class="form-field">
+                <label for="candDegree">Formation actuelle / Licence obtenue *</label>
+                <input type="text" id="candDegree" required placeholder="Ex. Master 1 Science politique">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="candSponsor">Référent (membre de l'association ou chercheur) *</label>
+              <input type="text" id="candSponsor" required placeholder="Nom, qualité et établissement du parrain académique">
+            </div>
+
+            <div class="form-field">
+              <label for="candMotivation">Lettre de motivation et présentation de l'essai (2 000 mots min.) *</label>
+              <textarea id="candMotivation" rows="5" required placeholder="Présentez votre parcours, vos thèmes de prédilection et le sujet de l'écrit joint..."></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="candFiles">Pièces jointes (CV, recommandation, essai en PDF ou DOCX)</label>
+              <input type="file" id="candFiles" multiple accept=".pdf,.doc,.docx">
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="candCertify" required>
+              <span>Je certifie sur l'honneur remplir l'ensemble des prérequis (18 ans révolus, détention d'une Licence) et être l'auteur exclusif de l'essai transmis, rédigé sans recours à un outil de génération automatique de texte.</span>
+            </label>
+
+            <button type="submit" class="btn-primary" style="width: 100%; text-align: center;">
+              Transmettre mon dossier de candidature
+            </button>
+
+            <div id="joinFeedback" class="form-feedback" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <img src="images/logo-cepo.png" alt="Logo Centre d'étude politique de l'ouest">
+            <div>
+              <h3>Centre d'étude politique de l'ouest</h3>
+              <p style="font-size: 0.82rem; color: var(--gold-light);">Association régie par la loi du 1er juillet 1901</p>
+            </div>
+          </div>
+          <p>
+            Revue étudiante et société d'étude dédiée aux sciences politiques, aux relations internationales, à la philosophie politique et aux sciences sociales dans le Grand Ouest.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Rubriques du site</h4>
+          <ul class="footer-links">
+            <li><button type="button" onclick="navigateTo('accueil')">Accueil et présentation</button></li>
+            <li><button type="button" onclick="navigateTo('articles')">Catalogue des articles</button></li>
+            <li><button type="button" onclick="navigateTo('rejoindre')">Comment nous rejoindre</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Secrétariat éditorial</h4>
+          <p>Courriel : secretariat@cepo-ouest.fr</p>
+          <p>Publication : Comité de lecture étudiant et universitaire.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Centre d'étude politique de l'ouest (CEPO) · Association loi 1901</span>
+        <span>Tous droits réservés aux auteurs et à la revue</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'cepo_article_views_v2';
+    let ARTICLES_DATA = [];
+
+    function getStoredViewsMap() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveStoredViewsMap(map) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function getArticleViews(article) {
+      const map = getStoredViewsMap();
+      const extra = typeof map[article.id] === 'number' ? map[article.id] : 0;
+      return (article.initialViews || 0) + extra;
+    }
+
+    function incrementArticleViews(articleId) {
+      const map = getStoredViewsMap();
+      map[articleId] = (typeof map[articleId] === 'number' ? map[articleId] : 0) + 1;
+      saveStoredViewsMap(map);
+    }
+
+    function navigateTo(viewName) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const btnView = btn.getAttribute('data-view');
+        const isCurrent = btnView === viewName || (viewName === 'article-detail' && btnView === 'articles');
+        btn.classList.toggle('active', isCurrent);
+      });
+
+      const nav = document.getElementById('mainNav');
+      if (nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', 'false');
+      }
+
+      if (viewName === 'accueil') {
+        renderFeaturedExcerpt();
+        renderTopArticles();
+      } else if (viewName === 'articles') {
+        filterArticles();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const nav = document.getElementById('mainNav');
+      const btn = document.getElementById('mobileMenuBtn');
+      const isOpen = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function renderFeaturedExcerpt() {
+      const container = document.getElementById('featuredExcerptContainer');
+      if (!ARTICLES_DATA.length) {
+        container.innerHTML = '<p style="color: var(--ink-muted);">Aucune publication disponible pour le moment.</p>';
+        return;
+      }
+
+      const article = ARTICLES_DATA[0];
+      const views = getArticleViews(article);
+
+      container.innerHTML = `
+        <div class="excerpt-header">
+          <span class="badge-theme">${article.theme}</span>
+          <span class="cote-ref">Cote : ${article.cote} · ${article.pages} pages · ${views} consultation${views > 1 ? 's' : ''}</span>
+        </div>
+        <h3 class="excerpt-title">${article.title}</h3>
+        <div class="excerpt-byline">
+          Par <strong>${article.author}</strong> · Publié le ${article.date}
+        </div>
+        <div class="excerpt-body">
+          ${article.excerpt.map(p => `<p>${p}</p>`).join('')}
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <button type="button" class="btn-primary" onclick="openArticleDetail('${article.id}')">
+            Lire l'article intégral
+          </button>
+          <span style="font-size: 0.86rem; color: var(--ink-muted); font-style: italic;">
+            Extrait de présentation · Accès libre au texte complet
+          </span>
+        </div>
+      `;
+    }
+
+    function renderTopArticles() {
+      const container = document.getElementById('topArticlesList');
+      if (!ARTICLES_DATA.length) {
+        container.innerHTML = '<p style="color: var(--ink-muted);">Aucune publication enregistrée.</p>';
+        return;
+      }
+
+      const sorted = [...ARTICLES_DATA].sort((a, b) => getArticleViews(b) - getArticleViews(a));
+
+      container.innerHTML = sorted.map((art, index) => {
+        const views = getArticleViews(art);
+        return `
+          <div class="top-article-row" onclick="openArticleDetail('${art.id}')">
+            <div class="rank-box">${index + 1}</div>
+            <div class="top-article-info">
+              <div style="margin-bottom: 0.25rem;">
+                <span class="badge-theme" style="font-size: 0.7rem; padding: 0.12rem 0.5rem;">${art.theme}</span>
+              </div>
+              <h3>${art.title}</h3>
+              <div class="top-article-meta">
+                Par <strong>${art.author}</strong> · ${art.pages} pages · Cote ${art.cote}
+              </div>
+            </div>
+            <div class="views-badge">
+              <strong>${views}</strong>
+              consultation${views > 1 ? 's' : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterArticles() {
+      const keyword = (document.getElementById('searchKeyword').value || '').trim().toLowerCase();
+      const theme = document.getElementById('searchTheme').value;
+      const author = (document.getElementById('searchAuthor').value || '').trim().toLowerCase();
+      const sortOrder = document.getElementById('sortOrder').value;
+
+      let filtered = ARTICLES_DATA.filter(art => {
+        const matchTheme = !theme || art.theme === theme;
+        const matchAuthor = !author || art.author.toLowerCase().includes(author);
+        const sectionsText = (art.sections || []).map(s => s.heading + ' ' + s.paragraphs.join(' ')).join(' ');
+        const searchableText = `${art.title} ${art.thesis} ${art.theme} ${art.excerpt.join(' ')} ${sectionsText}`.toLowerCase();
+        const matchKeyword = !keyword || searchableText.includes(keyword);
+        return matchTheme && matchAuthor && matchKeyword;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortOrder === 'views') {
+          return getArticleViews(b) - getArticleViews(a);
+        } else if (sortOrder === 'pages') {
+          return b.pages - a.pages;
+        } else {
+          return b.id.localeCompare(a.id);
+        }
+      });
+
+      const hasFilters = Boolean(keyword || theme || author);
+      const totalPages = filtered.reduce((sum, item) => sum + item.pages, 0);
+      const countText = document.getElementById('resultsCountText');
+
+      if (filtered.length === 0) {
+        countText.innerHTML = 'Aucun article ne correspond aux critères sélectionnés.';
+      } else {
+        const filterLabel = hasFilters ? ' (avec filtres actifs)' : ' (catalogue complet sans filtre)';
+        countText.innerHTML = `<strong>${filtered.length}</strong> article${filtered.length > 1 ? 's' : ''} affiché${filtered.length > 1 ? 's' : ''} · Cumul de <strong>${totalPages} pages</strong>${filterLabel}`;
+      }
+
+      const feed = document.getElementById('articlesFeed');
+      if (filtered.length === 0) {
+        feed.innerHTML = `
+          <div class="editorial-box" style="text-align: center;">
+            <p style="color: var(--ink-muted); margin-bottom: 1rem;">Aucune publication ne correspond à votre recherche actuelle.</p>
+            <button type="button" class="btn-secondary" onclick="resetSearchFilters()">Afficher tous les articles</button>
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = filtered.map(art => {
+        const views = getArticleViews(art);
+        return `
+          <article class="article-result-item">
+            <div class="result-top-line">
+              <span><strong>${art.theme}</strong> · Cote ${art.cote}</span>
+              <span>Publié le ${art.date}</span>
+            </div>
+            <button type="button" class="result-title-link" onclick="openArticleDetail('${art.id}')">
+              ${art.title}
+            </button>
+            <p class="result-snippet">
+              <strong>Thèse centrale :</strong> ${art.thesis}
+            </p>
+            <div class="result-footer-meta">
+              <span>Auteur : <strong>${art.author}</strong></span>
+              <span>Volume : <strong>${art.pages} pages</strong></span>
+              <span>Consultations : <strong>${views}</strong></span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function resetSearchFilters() {
+      document.getElementById('searchKeyword').value = '';
+      document.getElementById('searchTheme').value = '';
+      document.getElementById('searchAuthor').value = '';
+      filterArticles();
+    }
+
+    function openArticleDetail(articleId) {
+      const article = ARTICLES_DATA.find(a => a.id === articleId);
+      if (!article) return;
+
+      incrementArticleViews(article.id);
+      const updatedViews = getArticleViews(article);
+
+      const standaloneLink = document.getElementById('standaloneArticleLink');
+      if (article.file) {
+        standaloneLink.href = article.file;
+        standaloneLink.style.display = 'inline-block';
+      } else {
+        standaloneLink.style.display = 'none';
+      }
+
+      const container = document.getElementById('articleDetailContainer');
+      container.innerHTML = `
+        <article class="article-paper">
+          <div class="article-paper-header">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+              <span class="badge-theme">${article.theme}</span>
+              <span class="cote-ref">Cote d'archive : ${article.cote}</span>
+            </div>
+            <h1>${article.title}</h1>
+            <div class="article-paper-meta">
+              <span>Rédigé par <strong>${article.author}</strong></span>
+              <span>Publié le ${article.date}</span>
+              <span>Volume : <strong>${article.pages} pages</strong></span>
+              <span><strong>${updatedViews}</strong> consultation${updatedViews > 1 ? 's' : ''} enregistrée${updatedViews > 1 ? 's' : ''}</span>
+            </div>
+          </div>
+
+          <div class="thesis-box">
+            <div class="thesis-box-title">Thèse et sujet de l'article</div>
+            <p>${article.thesis}</p>
+          </div>
+
+          <div class="article-full-text">
+            ${(article.sections || []).map(sec => `
+              <h3>${sec.heading}</h3>
+              ${sec.paragraphs.map(p => `<p>${p}</p>`).join('')}
+            `).join('')}
+          </div>
+        </article>
+
+        <aside class="author-sidebar-card">
+          <div class="author-sidebar-portrait">
+            <img src="${article.authorPhoto}" alt="Emblème de ${article.author}">
+          </div>
+          <h2>${article.author}</h2>
+          <div class="author-sidebar-role">${article.authorRole}</div>
+
+          <div class="author-sidebar-detail">
+            <strong>Présentation</strong>
+            ${article.authorBio}
+          </div>
+
+          <div class="author-sidebar-detail">
+            <strong>Discipline de rattachement</strong>
+            ${article.theme}
+          </div>
+
+          <div class="author-sidebar-detail" style="margin-bottom: 0;">
+            <strong>Référence bibliographique</strong>
+            ${article.author}, « ${article.title} », <em>Centre d'étude politique de l'ouest</em>, ${article.cote}, ${article.pages} p.
+          </div>
+        </aside>
+      `;
+
+      navigateTo('article-detail');
+    }
+
+    function handleJoinSubmit(event) {
+      event.preventDefault();
+      const firstName = document.getElementById('candFirstName').value.trim();
+      const lastName = document.getElementById('candLastName').value.trim();
+      const email = document.getElementById('candEmail').value.trim();
+      const feedback = document.getElementById('joinFeedback');
+
+      feedback.innerHTML = `
+        <strong>Dossier enregistré pour examen.</strong><br>
+        Merci ${firstName} ${lastName}. Votre candidature (incluant votre référence académique et votre essai) a bien été transmise au secrétariat éditorial du Centre d'étude politique de l'ouest. Une réponse vous sera adressée à l'adresse <em>${email}</em> après examen par le comité de lecture.
+      `;
+      feedback.classList.add('visible');
+      document.getElementById('joinForm').reset();
+    }
+
+    async function loadCatalog() {
+      try {
+        const response = await fetch('articles.json?v=' + Date.now());
+        if (!response.ok) throw new Error('Erreur de chargement du catalogue');
+        ARTICLES_DATA = await response.json();
+      } catch (err) {
+        console.error(err);
+        ARTICLES_DATA = [];
+      }
+      renderFeaturedExcerpt();
+      renderTopArticles();
+      filterArticles();
+    }
+
+    document.addEventListener('DOMContentLoaded', loadCatalog);
+  </script>
+</body>
+</html>
