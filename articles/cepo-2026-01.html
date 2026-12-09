@@ -199,7 +199,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="../index.html" class="brand-link">
-        <img src="../Gemini_Generated_Image_3ukde53ukde53ukd.png" alt="Logo du Centre d'étude politique de l'ouest">
+        <img src="../images/logo-cepo.png" alt="Logo du Centre d'étude politique de l'ouest">
         <div>
           <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-dark); font-weight: 600;">Association loi 1901 · Grand Ouest</div>
           <div class="brand-name">Centre d'étude politique de l'ouest</div>
@@ -213,7 +213,7 @@
     <article class="article-paper">
       <div class="article-header">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-          <span class="badge-theme">Relations internationales</span>
+          <span class="badge-theme">Sciences politiques</span>
           <span style="font-family: monospace; font-size: 0.84rem; color: var(--ink-muted);">Cote d'archive : CEPO-2026-01</span>
         </div>
         <h1>Hypothèse d'un défaut souverain en 2027 : quelles conséquences pour les entreprises françaises ?</h1>
@@ -344,7 +344,7 @@
 
     <aside class="author-card">
       <div class="author-portrait">
-        <img src="../ices logo.jpeg" alt="Emblème de Promotion de Master 1 de 2026 de Géopolitique, compliance et affaires publiques de l'ICES">
+        <img src="../images/logo-ices.jpeg" alt="Emblème de Promotion de Master 1 de 2026 de Géopolitique, compliance et affaires publiques de l'ICES">
       </div>
       <h2>Promotion de Master 1 de 2026 de Géopolitique, compliance et affaires publiques de l'ICES</h2>
       <div class="author-role">Promotion de Master 1 de 2026 · Géopolitique, compliance et affaires publiques (ICES)</div>
@@ -354,7 +354,7 @@
       </div>
       <div class="author-detail">
         <strong>Discipline de rattachement</strong>
-        Relations internationales
+        Sciences politiques
       </div>
       <div class="author-detail" style="margin-bottom: 0;">
         <strong>Référence bibliographique</strong>
@@ -369,5 +369,20 @@
       <span>Tous droits réservés aux auteurs et à la revue</span>
     </div>
   </footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll("img").forEach(function(img) {
+    img.addEventListener("error", function() {
+      if (this.dataset.fallbackApplied) return;
+      this.dataset.fallbackApplied = "1";
+      var label = (this.alt || "CEPO").replace(/</g, "&lt;");
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" fill="#F6F2E9" stroke="#0D223E" stroke-width="2"/><text x="60" y="54" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="bold" fill="#0D223E">CEPO</text><text x="60" y="74" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#86682E">Loi 1901</text></svg>';
+      this.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    });
+  });
+});
+</script>
+
 </body>
 </html>
