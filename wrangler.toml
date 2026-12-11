@@ -1,10 +1,15 @@
-name = "cepo"
+name = "cepo-revue"
 main = "worker.js"
-compatibility_date = "2026-12-11"
+compatibility_date = "2026-12-01"
 
 [assets]
 directory = "."
 binding = "ASSETS"
+
+[vars]
+CONTACT_TO_EMAIL = "mathis.pajot85@gmail.com"
+# Optionnel : personnalisez l'adresse d'expédition si votre domaine est vérifié sur Resend
+# CONTACT_FROM_EMAIL = "CEPO <contact@votre-domaine.fr>"
 
 [[kv_namespaces]]
 binding = "VIEWS_KV"
