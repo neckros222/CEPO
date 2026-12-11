@@ -1673,8 +1673,8 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = 'cepo_article_views_v2';
     let ARTICLES_DATA = [];
+    let VIEWS_CACHE = {};
 
     const COMMITTEE_MEMBERS = ['mathis pajot', 'emma engelhard', 'armand sabalette', 'bastian peyroux'];
     function isCommitteeMemberArticle(article) {
@@ -1689,31 +1689,33 @@
     }
 
 
-    function getStoredViewsMap() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function saveStoredViewsMap(map) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
-      } catch (e) {}
-    }
-
     function getArticleViews(article) {
-      const map = getStoredViewsMap();
-      const extra = typeof map[article.id] === 'number' ? map[article.id] : 0;
-      return (article.initialViews || 0) + extra;
+      const kvViews = typeof VIEWS_CACHE[article.id] === 'number' ? VIEWS_CACHE[article.id] : 0;
+      return (article.initialViews || 0) + kvViews;
     }
 
-    function incrementArticleViews(articleId) {
-      const map = getStoredViewsMap();
-      map[articleId] = (typeof map[articleId] === 'number' ? map[articleId] : 0) + 1;
-      saveStoredViewsMap(map);
+    async function fetchArticleViews(articleId, method = 'GET') {
+      try {
+        const res = await fetch(`/api/views?slug=${encodeURIComponent(articleId)}`, {
+          method,
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error('Erreur /api/views');
+        const data = await res.json();
+        if (typeof data.views === 'number') {
+          VIEWS_CACHE[articleId] = data.views;
+        }
+      } catch (e) {
+        console.error('Compteur KV indisponible :', e);
+      }
+      const article = ARTICLES_DATA.find(a => a.id === articleId);
+      return article ? getArticleViews(article) : (VIEWS_CACHE[articleId] || 0);
+    }
+
+    async function refreshAllViews() {
+      await Promise.all(
+        ARTICLES_DATA.map(art => fetchArticleViews(art.id, 'GET'))
+      );
     }
 
     function navigateTo(viewName) {
@@ -1895,12 +1897,11 @@
       filterArticles();
     }
 
-    function openArticleDetail(articleId) {
+    async function openArticleDetail(articleId) {
       const article = ARTICLES_DATA.find(a => a.id === articleId);
       if (!article) return;
 
-      incrementArticleViews(article.id);
-      const updatedViews = getArticleViews(article);
+      const updatedViews = await fetchArticleViews(article.id, 'POST');
 
       const standaloneLink = document.getElementById('standaloneArticleLink');
       if (article.file) {
@@ -1988,6 +1989,7 @@
         const response = await fetch('articles.json?v=' + Date.now());
         if (!response.ok) throw new Error('Erreur de chargement du catalogue');
         ARTICLES_DATA = await response.json();
+        await refreshAllViews();
       } catch (err) {
         console.error(err);
         ARTICLES_DATA = [];
