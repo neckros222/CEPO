@@ -1,7 +1,3 @@
-name = "cepo"
-main = "worker.js"
-compatibility_date = "2026-12-01"
-
-[assets]
-directory = "."
-binding = "ASSETS"
+[[kv_namespaces]]
+binding = "VIEWS_KV"
+id = "ba00987c624c4c0484007abead7836c6"
